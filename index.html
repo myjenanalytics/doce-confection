@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doce Confection | Luxury Brigadeiros</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9A84C;
+      --gold-lt: #E8D5A3;
+      --cream:   #FAF6F0;
+      --dark:    #1A1208;
+      --brown:   #3E2007;
+      --mid:     #7A5230;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(26,18,8,.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,.25);
+      transition: padding .3s;
+    }
+    nav.scrolled { padding: .8rem 4rem; }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; letter-spacing: .15em;
+      color: var(--gold-lt); text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      color: rgba(232,213,163,.75); text-decoration: none;
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: .55rem 1.4rem; border: 1px solid var(--gold);
+      color: var(--gold); background: transparent; cursor: pointer;
+      transition: all .25s; text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1A1208 0%, #3E2007 55%, #1A1208 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(201,168,76,.12) 0%, transparent 70%);
+    }
+    .hero-eyebrow {
+      font-size: .65rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--cream); margin-bottom: .4rem;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 300; font-style: italic;
+      color: var(--gold-lt); margin-bottom: 2.8rem; letter-spacing: .06em;
+    }
+    .hero-divider {
+      width: 60px; height: 1px; background: var(--gold);
+      margin: 0 auto 2.8rem;
+    }
+    .hero-btn {
+      display: inline-block; padding: .9rem 2.8rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      text-decoration: none; transition: all .3s; cursor: pointer;
+      background: transparent;
+    }
+    .hero-btn:hover { background: var(--gold); color: var(--dark); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(201,168,76,.5); font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: ''; display: block; width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 2rem; }
+    .section-label {
+      font-size: .6rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; text-align: center;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+      text-align: center; margin-bottom: 1.2rem;
+    }
+    .section-rule {
+      width: 50px; height: 1px; background: var(--gold);
+      margin: 0 auto 3.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+    .about-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, #3E2007 0%, #7A5230 100%);
+      position: relative; overflow: hidden;
+    }
+    .about-visual::after {
+      content: '';
+      position: absolute; inset: 16px;
+      border: 1px solid rgba(201,168,76,.4);
+      pointer-events: none;
+    }
+    .about-visual-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brigadeiro-art {
+      width: 200px; height: 200px; position: relative;
+    }
+    .brig-ball {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #6B3A1F, #2C1305);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5), inset 0 -10px 30px rgba(0,0,0,.4), inset 0 10px 20px rgba(255,200,100,.08);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .brig-sprinkles {
+      position: absolute; top: 50%; left: 50%;
+      width: 140px; height: 140px; transform: translate(-50%,-50%);
+    }
+    .sprinkle {
+      position: absolute; width: 4px; height: 12px;
+      border-radius: 2px; background: var(--gold);
+      transform-origin: center center;
+    }
+    .about-text h2 { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:300; margin-bottom:1.5rem; line-height:1.2; }
+    .about-text h2 em { color:var(--gold); font-style:italic; }
+    .about-text p { font-size:.88rem; line-height:1.9; color:var(--mid); margin-bottom:1.2rem; }
+    .about-signature { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem; color:var(--gold); margin-top:1.5rem; }
+
+    /* ── COLLECTION ── */
+    #collection { background: var(--dark); }
+    #collection .section-title { color: var(--cream); }
+    .collection-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .card {
+      background: #231509; border: 1px solid rgba(201,168,76,.15);
+      padding: 2.5rem 2rem; text-align: center;
+      transition: transform .3s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.5); }
+    .card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .card h3 {
+      font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:400;
+      color:var(--gold-lt); margin-bottom:.8rem;
+    }
+    .card p { font-size:.8rem; line-height:1.8; color:rgba(232,213,163,.55); }
+    .card-price {
+      margin-top:1.5rem; font-size:.7rem; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--gold);
+    }
+
+    /* ── PROCESS ── */
+    #process { background: #FAF6F0; }
+    .process-steps {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; text-align: center;
+    }
+    .step-num {
+      font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:300;
+      color:rgba(201,168,76,.2); line-height:1;
+    }
+    .step-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; margin:.4rem 0; color:var(--brown); }
+    .step-desc { font-size:.75rem; line-height:1.8; color:var(--mid); }
+    .step-line {
+      display:none;
+    }
+
+    /* ── GIFTING ── */
+    #gifting {
+      background: linear-gradient(135deg, #3E2007, #1A1208);
+      text-align: center; padding: 7rem 2rem;
+    }
+    #gifting .section-title { color: var(--cream); }
+    #gifting p { max-width:600px; margin:0 auto 3rem; font-size:.88rem; line-height:1.9; color:var(--gold-lt); }
+    .gift-options {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;
+    }
+    .gift-tag {
+      border: 1px solid rgba(201,168,76,.4); padding: .5rem 1.4rem;
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+
+    /* ── ORDER / CONTACT ── */
+    #order { background: var(--cream); }
+    .order-wrap {
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .order-wrap p { font-size:.88rem; line-height:1.9; color:var(--mid); margin-bottom:2.5rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .form-field { display:flex; flex-direction:column; gap:.4rem; text-align:left; }
+    .form-field label { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--mid); }
+    .form-field input, .form-field select, .form-field textarea {
+      background: white; border: 1px solid rgba(62,32,7,.2);
+      padding: .75rem 1rem; font-family:'Montserrat',sans-serif; font-size:.82rem;
+      color: var(--dark); outline: none; transition: border-color .25s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-field.full { grid-column: 1/-1; }
+    textarea { resize: vertical; min-height: 120px; }
+    .submit-btn {
+      margin-top:1.5rem; padding:.9rem 3rem; background:var(--gold);
+      border:none; color:var(--dark); font-family:'Montserrat',sans-serif;
+      font-size:.7rem; letter-spacing:.22em; text-transform:uppercase;
+      cursor:pointer; transition:background .25s;
+    }
+    .submit-btn:hover { background:#b8943e; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); padding: 4rem 4rem 2rem;
+      border-top: 1px solid rgba(201,168,76,.15);
+    }
+    .footer-top {
+      display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem;
+    }
+    .footer-brand { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--gold-lt); margin-bottom:.8rem; }
+    .footer-brand span { color:var(--gold); font-style:italic; }
+    .footer-tagline { font-size:.75rem; color:rgba(232,213,163,.45); line-height:1.8; }
+    .footer-col h4 { font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:.6rem; }
+    .footer-col ul a { color:rgba(232,213,163,.5); text-decoration:none; font-size:.78rem; transition:color .2s; }
+    .footer-col ul a:hover { color:var(--gold); }
+    .footer-bottom {
+      border-top:1px solid rgba(201,168,76,.12); padding-top:1.5rem;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .footer-copy { font-size:.65rem; color:rgba(232,213,163,.3); letter-spacing:.1em; }
+    .social-links { display:flex; gap:1.2rem; }
+    .social-links a {
+      width:32px; height:32px; border:1px solid rgba(201,168,76,.25);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(201,168,76,.5); font-size:.75rem; text-decoration:none;
+      transition:all .25s;
+    }
+    .social-links a:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      nav { padding:1rem 1.5rem; }
+      nav.scrolled { padding:.7rem 1.5rem; }
+      .nav-links { display:none; }
+      .about-grid { grid-template-columns:1fr; }
+      .about-visual { aspect-ratio:16/9; order:-1; }
+      .collection-grid { grid-template-columns:1fr 1fr; }
+      .process-steps { grid-template-columns:1fr 1fr; }
+      .footer-top { grid-template-columns:1fr; }
+    }
+    @media(max-width:600px) {
+      section { padding:5rem 1.2rem; }
+      .collection-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+      .process-steps { grid-template-columns:1fr; }
+      footer { padding:3rem 1.5rem 1.5rem; }
+      .footer-bottom { flex-direction:column; gap:1rem; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#hero">Doce <span>Confection</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#process">Craft</a></li>
+      <li><a href="#gifting">Gifting</a></li>
+    </ul>
+    <a class="nav-cta" href="#order">Order Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Handcrafted Brazilian Confections</p>
+    <h1 class="hero-title">Doce<br /><em>Confection</em></h1>
+    <p class="hero-sub">Where tradition meets indulgence</p>
+    <div class="hero-divider"></div>
+    <a class="hero-btn" href="#collection">Explore the Collection</a>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-visual-inner">
+          <div class="brigadeiro-art">
+            <div class="brig-ball"></div>
+            <svg class="brig-sprinkles" viewBox="0 0 140 140">
+              <!-- sprinkles as rotated rectangles around the ball edge -->
+              <g fill="#C9A84C" opacity="0.85">
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(0,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(30,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(60,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(90,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(120,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(150,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(180,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(210,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(240,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(270,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(300,70,70)"/>
+                <rect x="68" y="10" width="4" height="12" rx="2" transform="rotate(330,70,70)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label" style="text-align:left">Our Story</div>
+        <h2>Born from <em>Passion</em>,<br />Crafted with Love</h2>
+        <p>Doce Confection was born from a deep love of Brazilian tradition and a desire to bring the world's most beloved confection to its rightful place among the finest luxury sweets.</p>
+        <p>Each brigadeiro is handcrafted in small batches using only the most exceptional ingredients — single-origin chocolate, pure condensed milk, and finishing touches sourced from around the globe.</p>
+        <p>We believe that a single bite should tell a story. Ours is one of heritage, precision, and unapologetic indulgence.</p>
+        <p class="about-signature">— Doce Confection</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <p class="section-label">The Collection</p>
+    <h2 class="section-title" style="color:var(--cream)">Crafted for Every Palate</h2>
+    <div class="section-rule"></div>
+    <div class="collection-grid">
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(62,32,7,.6)">🍫</div>
+        <h3>Classic Noir</h3>
+        <p>The timeless original — 70% dark Venezuelan chocolate, slow-cooked to silky perfection and finished with Belgian chocolate sprinkles.</p>
+        <p class="card-price">From $36 / box of 6</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(100,60,10,.5)">✨</div>
+        <h3>Golden Dulce de Leche</h3>
+        <p>Caramel-forward and deeply rich, enrobed in crushed toffee and edible gold leaf. A study in warmth and elegance.</p>
+        <p class="card-price">From $42 / box of 6</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(80,30,40,.5)">🌹</div>
+        <h3>Rose & Raspberry</h3>
+        <p>White chocolate base infused with Damask rose water and fresh raspberry reduction, rolled in crystallized rose petals.</p>
+        <p class="card-price">From $44 / box of 6</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(20,50,40,.6)">🍃</div>
+        <h3>Matcha Ceremony</h3>
+        <p>Premium ceremonial-grade matcha from Uji, Japan, blended with white chocolate and finished in toasted sesame brittle.</p>
+        <p class="card-price">From $44 / box of 6</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(60,30,80,.4)">🫐</div>
+        <h3>Lavender & Blueberry</h3>
+        <p>Provençal lavender and wild blueberry in a milk chocolate shell, rolled in hand-harvested purple sugar crystals.</p>
+        <p class="card-price">From $42 / box of 6</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon" style="background:rgba(80,50,10,.5)">🥃</div>
+        <h3>Whisky & Sea Salt</h3>
+        <p>A single malt Scotch reduction swirled through dark chocolate, finished with Maldon sea salt flakes and smoked cocoa nibs.</p>
+        <p class="card-price">From $48 / box of 6</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <p class="section-label">The Craft</p>
+    <h2 class="section-title">Made by Hand. Always.</h2>
+    <div class="section-rule"></div>
+    <div class="process-steps">
+      <div>
+        <div class="step-num">01</div>
+        <h3 class="step-title">Source</h3>
+        <p class="step-desc">We partner with ethical farms and purveyors for single-origin cacao and seasonal ingredients at peak quality.</p>
+      </div>
+      <div>
+        <div class="step-num">02</div>
+        <h3 class="step-title">Cook</h3>
+        <p class="step-desc">Small-batch slow cooking over gentle heat develops depth of flavor no machine can replicate.</p>
+      </div>
+      <div>
+        <div class="step-num">03</div>
+        <h3 class="step-title">Roll</h3>
+        <p class="step-desc">Every brigadeiro is hand-rolled to a precise diameter, then finished with our signature toppings.</p>
+      </div>
+      <div>
+        <div class="step-num">04</div>
+        <h3 class="step-title">Present</h3>
+        <p class="step-desc">Packed in signature lacquered boxes, ribbon-tied and ready to delight from the very first glance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFTING -->
+  <section id="gifting">
+    <p class="section-label">Gifting</p>
+    <h2 class="section-title">Give the Gift of Pure Indulgence</h2>
+    <div class="section-rule"></div>
+    <p>From intimate celebrations to corporate appreciation, Doce Confection offers bespoke gifting experiences. Custom branding, personalized notes, and curated assortments available for orders of any size.</p>
+    <div class="gift-options">
+      <div class="gift-tag">Weddings</div>
+      <div class="gift-tag">Corporate</div>
+      <div class="gift-tag">Birthdays</div>
+      <div class="gift-tag">Holidays</div>
+      <div class="gift-tag">Baby Showers</div>
+      <div class="gift-tag">Custom Events</div>
+    </div>
+    <a class="hero-btn" href="#order">Inquire About Custom Orders</a>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <p class="section-label">Order & Inquiries</p>
+    <h2 class="section-title">Let's Create Something Sweet</h2>
+    <div class="section-rule"></div>
+    <div class="order-wrap">
+      <p>Whether you're ordering for yourself or gifting someone special, we'd love to hear from you. Complete the form below and we'll be in touch within 24 hours.</p>
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" placeholder="Isabella" />
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Ferreira" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="hello@email.com" />
+        </div>
+        <div class="form-field">
+          <label>Phone (optional)</label>
+          <input type="tel" placeholder="+1 (555) 000-0000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field full">
+          <label>I'm interested in</label>
+          <select>
+            <option>— Select an option —</option>
+            <option>Individual Box Order</option>
+            <option>Wedding / Event Favors</option>
+            <option>Corporate Gifting</option>
+            <option>Custom Flavor Development</option>
+            <option>Wholesale Inquiry</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field full">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your occasion, quantity, and any special requests…"></textarea>
+        </div>
+      </div>
+      <button class="submit-btn">Send Inquiry</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Doce <span>Confection</span></div>
+        <p class="footer-tagline">Luxury brigadeiros handcrafted in<br />small batches with extraordinary ingredients.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#process">The Craft</a></li>
+          <li><a href="#gifting">Gifting</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@doceconfection.com">hello@doceconfection.com</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Doce Confection. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Pinterest">PT</a>
+        <a href="#" aria-label="Facebook">FB</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar shrink on scroll
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Subtle fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .step-num, .about-text').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity .6s ease, transform .6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
